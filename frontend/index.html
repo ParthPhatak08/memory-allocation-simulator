@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Allocation Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="glass-panel">
+            <h1>Memory Allocation Simulator</h1>
+            <p>Visualize First Fit, Best Fit, and Worst Fit Algorithms dynamically.</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Settings Panel -->
+            <section class="controls glass-panel">
+                <h2>Configuration</h2>
+
+                <div class="control-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <option value="compare-all">Compare All (Showdown) 🏆</option>
+                        <option value="first-fit">First Fit</option>
+                        <option value="next-fit">Next Fit</option>
+                        <option value="best-fit">Best Fit</option>
+                        <option value="worst-fit">Worst Fit</option>
+                    </select>
+                </div>
+
+                <div class="lists-container">
+                    <div class="input-section">
+                        <h3>Memory Blocks</h3>
+                        <div id="blocks-container" class="input-list">
+                            <!-- inputs injected by js -->
+                        </div>
+                        <button id="add-block-btn" class="btn btn-outline">+ Add Block</button>
+                    </div>
+
+                    <div class="input-section">
+                        <h3>Processes</h3>
+                        <div id="processes-container" class="input-list">
+                            <!-- inputs injected by js -->
+                        </div>
+                        <button id="add-process-btn" class="btn btn-outline">+ Add Process</button>
+                    </div>
+                </div>
+
+                <button id="simulate-btn" class="btn btn-primary btn-run">Run Simulation</button>
+            </section>
+
+            <!-- Visualizer Panel -->
+            <section class="visualizer glass-panel">
+                <h2>Visualization Dashboard</h2>
+                
+                <div id="metrics-panel" class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Total Memory</h4>
+                        <div class="metric-value" id="metric-total">0 KB</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Used Memory</h4>
+                        <div class="metric-value" id="metric-used">0 KB</div>
+                    </div>
+                    <div class="metric-card warning">
+                        <h4>Fragmentation (Free Space)</h4>
+                        <div class="metric-value" id="metric-free">0 KB</div>
+                    </div>
+                    <div class="metric-card highlight">
+                        <h4>Utilization</h4>
+                        <div class="metric-value" id="metric-utilization">0%</div>
+                    </div>
+                </div>
+
+                <div id="visualization-arena" class="arena">
+                    <div class="empty-state">Configure inputs and click 'Run Simulation'</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Checkpoint Panel -->
+    <div id="checkpoint-panel" class="checkpoint-panel">
+        <!-- Toggle Button -->
+        <button id="checkpoint-toggle" class="checkpoint-toggle-btn" title="Checkpoint History">
+            <span class="cp-icon">🕐</span>
+            <span class="cp-label">Checkpoints</span>
+            <span id="cp-badge" class="cp-badge hidden">0</span>
+        </button>
+
+        <!-- Expanded Menu -->
+        <div id="checkpoint-menu" class="checkpoint-menu hidden">
+            <div class="cp-menu-header">
+                <span>🗂️ Checkpoint History</span>
+                <button id="cp-close-btn" class="cp-close">✕</button>
+            </div>
+
+            <div id="cp-history-list" class="cp-history-list">
+                <p class="cp-empty">No checkpoints yet.<br>Run a simulation to begin.</p>
+            </div>
+
+            <div class="cp-actions">
+                <button id="rollback-btn" class="btn cp-btn-rollback" disabled>
+                    ↩ Rollback Last
+                </button>
+                <button id="clear-history-btn" class="btn cp-btn-clear" disabled>
+                    🗑 Clear All
+                </button>
+            </div>
+
+            <div id="cp-status-msg" class="cp-status hidden"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
