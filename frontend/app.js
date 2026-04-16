@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============================================================
     // 🔧 DEPLOYMENT CONFIG — update this URL after deploying backend
     // ============================================================
-    const API_BASE = 'https://YOUR-APP-NAME.onrender.com'; // ← replace after Render deploy
+    const API_BASE = 'https://memory-allocation-simulator.onrender.com';
 
     // Initial State
     let blocks = [100, 500, 200, 300, 600];
